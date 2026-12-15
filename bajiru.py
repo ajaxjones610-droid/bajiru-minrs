@@ -6,9 +6,9 @@ from TwitchChannelPointsMiner.classes.entities.Streamer import StreamerSettings
 
 # 1. Stop cleanly at 5 hours and 35 minutes (20,100 seconds) before GitHub's 6-hour cutoff
 def auto_stop():
-    time.sleep(20100)
-    print("\n[!] Reached 5h 35m limit. Shutting down cleanly...")
-    sys.exit(0)
+  time.sleep(18000)  # 5 hours (18,000 seconds)
+  print("\n[!] Reached 5h limit. Shutting down cleanly...")
+  sys.exit(0)
 
 threading.Thread(target=auto_stop, daemon=True).start()
 
