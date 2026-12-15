@@ -2,20 +2,15 @@ name: Run Bajiru Miner
 
 on:
   workflow_dispatch:
-  schedule:
-    # Covers 6:45 PM EST, 12:25 AM EST, and 6:05 AM EST (in UTC)
-    - cron: '45 23 * * *'
-    - cron: '25 5 * * *'
-    - cron: '5 11 * * *'
 
 concurrency:
   group: bajiru-miner
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   run-miner:
     runs-on: ubuntu-latest
-    timeout-minutes: 345 # Safety timeout at 5h 45m
+    timeout-minutes: 310 # Safety timeout at 5h 10m
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
