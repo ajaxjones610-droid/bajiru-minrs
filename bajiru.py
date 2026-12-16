@@ -1,26 +1,37 @@
+import argparse
 import sys
-import time
 import threading
+import time
 from TwitchChannelPointsMiner import TwitchChannelPointsMiner
 from TwitchChannelPointsMiner.classes.entities.Streamer import StreamerSettings
 
-# 1. Stop cleanly at 5 hours and 35 minutes (20,100 seconds) before GitHub's 6-hour cutoff
+parser = argparse.ArgumentParser()
+parser.add_argument("--streamer", default="bajiru_en")
+parser.add_argument("--seconds", type=int, default=18000)
+args = parser.parse_args()
+
+
+# 1. Stop cleanly after the requested duration
 def auto_stop():
-  time.sleep(18000)  # 5 hours (18,000 seconds)
-  print("\n[!] Reached 5h limit. Shutting down cleanly...")
+  time.sleep(args.seconds)
+  print(
+      f"\n[!] Reached {args.seconds}s limit for {args.streamer}. Shutting down"
+      " cleanly..."
+  )
   sys.exit(0)
+
 
 threading.Thread(target=auto_stop, daemon=True).start()
 
-# 2. Configure Miner with StreamerSettings: NO predictions/betting, YES to raids
+# 2. Configure Miner
 twitch_miner = TwitchChannelPointsMiner(
     username="computergeek619",
     streamer_settings=StreamerSettings(
-        make_predictions=False,  # Strictly disables gambling/predictions
-        follow_raid=True,        # Stays and follows raids (+250 pts)
-        claim_drops=True         # Auto-claims drops/bonuses
-    )
+        make_predictions=False,
+        follow_raid=True,
+        claim_drops=True,
+    ),
 )
 
-# 3. Mine bajiru_en
-twitch_miner.mine(["bajiru_en"])
+# 3. Mine the target streamer
+twitch_miner.mine([args.streamer])
