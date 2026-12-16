@@ -2,15 +2,26 @@ name: Run Bajiru Miner
 
 on:
   workflow_dispatch:
+    inputs:
+      streamer:
+        description: 'Streamer username to mine'
+        required: false
+        default: 'bajiru_en'
+        type: string
+      seconds:
+        description: 'Runtime in seconds'
+        required: false
+        default: '18000'
+        type: string
 
 concurrency:
-  group: bajiru-miner
+  group: miner-${{ inputs.streamer || 'bajiru_en' }}
   cancel-in-progress: false
 
 jobs:
   run-miner:
     runs-on: ubuntu-latest
-    timeout-minutes: 310 # Safety timeout at 5h 10m
+    timeout-minutes: 310
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -32,5 +43,5 @@ jobs:
           mkdir -p cookies
           echo "$TWITCH_COOKIE_BAJIRU" | base64 --decode > cookies/computergeek619.pkl
 
-      - name: Run Bajiru Script
-        run: python bajiru.py
+      - name: Run Miner Script
+        run: python bajiru.py --streamer "${{ inputs.streamer || 'bajiru_en' }}" --seconds "${{ inputs.seconds || '18000' }}"
